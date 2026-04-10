@@ -161,3 +161,12 @@
 .animate-shake {
   animation: shake 0.4s ease-in-out;
 }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotateY(-5deg) rotateX(5deg); }
+  50% { transform: translateY(-10px) rotateY(-5deg) rotateX(5deg); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
