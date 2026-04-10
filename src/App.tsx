@@ -1,6 +1,7 @@
 import { useState, useEffect, useMemo, useCallback } from 'react'
-import { ChevronLeft, ChevronRight, Calendar, Plus, BarChart3 } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Calendar, Plus, BarChart3, LogOut } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { AuthPage } from '@/components/auth-page'
 import {
   Select,
   SelectContent,
@@ -24,6 +25,9 @@ import { useIsMobile } from '@/hooks/use-mobile'
 
 export default function App() {
   const isMobile = useIsMobile()
+  const [isAuthenticated, setIsAuthenticated] = useState(() => {
+    return localStorage.getItem('auth') === 'true'
+  })
   const [events, setEvents] = useState<TimeEvent[]>([])
   const [startDate, setStartDate] = useState(() => {
     const today = new Date()
@@ -95,6 +99,21 @@ export default function App() {
       return updated
     })
   }, [])
+
+  const handleLoginSuccess = useCallback(() => {
+    localStorage.setItem('auth', 'true')
+    setIsAuthenticated(true)
+  }, [])
+
+  const handleSignOut = useCallback(() => {
+    localStorage.removeItem('auth')
+    setIsAuthenticated(false)
+  }, [])
+
+  // Show auth page if not authenticated
+  if (!isAuthenticated) {
+    return <AuthPage onLoginSuccess={handleLoginSuccess} />
+  }
 
   if (!mounted) {
     return (
@@ -193,6 +212,17 @@ export default function App() {
                 <span className="sr-only">Toggle analytics</span>
               </Button>
             )}
+
+            {/* Sign out button */}
+            <Button
+              variant="ghost"
+              size="icon"
+              className="h-7 w-7 text-muted-foreground hover:text-foreground"
+              onClick={handleSignOut}
+            >
+              <LogOut className="h-4 w-4" />
+              <span className="sr-only">Sign out</span>
+            </Button>
           </div>
         </div>
 
