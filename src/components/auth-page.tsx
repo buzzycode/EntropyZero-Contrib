@@ -126,26 +126,6 @@ export function AuthPage({ onLoginSuccess }: AuthPageProps) {
         </form>
       </div>
 
-      {/* CSS for animations */}
-      <style>{`
-        @keyframes grid-pulse {
-          0%, 100% { opacity: 0.3; }
-          50% { opacity: 0.6; }
-        }
-        .animate-grid-pulse {
-          animation: grid-pulse 4s ease-in-out infinite;
-        }
-        @keyframes shake {
-          0%, 100% { transform: translateX(0); }
-          20% { transform: translateX(-8px); }
-          40% { transform: translateX(8px); }
-          60% { transform: translateX(-6px); }
-          80% { transform: translateX(6px); }
-        }
-        .animate-shake {
-          animation: shake 0.4s ease-in-out;
-        }
-      `}</style>
     </div>
   )
 }
